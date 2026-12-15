@@ -39,6 +39,3 @@ replay_*.log
 *.hprof
 *.jfr
 
-
-#euphoria mcp client, not source leak, but latest commit shared for this
-old
