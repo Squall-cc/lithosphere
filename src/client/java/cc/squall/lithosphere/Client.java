@@ -2,6 +2,7 @@ package cc.squall.lithosphere;
 
 import cc.squall.lithosphere.features.Feature;
 import cc.squall.lithosphere.features.FeatureManager;
+import cc.squall.lithosphere.features.KeybindManager;
 import cc.squall.lithosphere.utils.render.draggable.DraggableManager;
 import lombok.Getter;
 import lombok.Setter;
@@ -37,6 +38,9 @@ public class Client implements ClientModInitializer {
     public static final String name;
     @Getter
     public FeatureManager featman;
+
+    @Getter
+    public KeybindManager keybindManager;
     @Getter
     private static Client instance;
     @Getter
@@ -67,6 +71,8 @@ public class Client implements ClientModInitializer {
         eventBus.registerLambdaFactory("cc.squall.lithosphere", (lookupInMethod, klass) -> (MethodHandles.Lookup) lookupInMethod.invoke(null, klass, MethodHandles.lookup()));
 
         featman = new FeatureManager();
+        keybindManager = new KeybindManager();
+        keybindManager.start();
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             for (Feature m : featman.getFeatures()) {
                 if (m.isEnabled()) m.onUpdate();
@@ -78,6 +84,9 @@ public class Client implements ClientModInitializer {
             }
             DraggableManager.render(graphics);
         });
-        featman.createFeatures();
+
+        // keybind manager does this
+        // featman.createFeatures();
+
     }
 }

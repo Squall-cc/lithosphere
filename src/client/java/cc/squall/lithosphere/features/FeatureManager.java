@@ -3,6 +3,7 @@ package cc.squall.lithosphere.features;
 import cc.squall.lithosphere.Client;
 import cc.squall.lithosphere.features.impl.misc.ClientCommands;
 import cc.squall.lithosphere.features.impl.movement.Sprint;
+import cc.squall.lithosphere.features.impl.render.ClickGUI;
 import cc.squall.lithosphere.features.impl.render.Fullbright;
 import cc.squall.lithosphere.features.impl.render.HUD;
 import cc.squall.lithosphere.utils.datatypes.collections.BiMap;
@@ -40,6 +41,7 @@ public class FeatureManager {
     }
     public void create(Feature feature) {
         getFeaturesMap().put(feature.name, feature);
+        feature.onCreation();
     }
     public void createFeatures() {
         create(new ClientCommands());
@@ -50,6 +52,6 @@ public class FeatureManager {
         create(new Sprint());
         create(new Fullbright());
         create(new HUD());
-
+        create(new ClickGUI());
     }
 }

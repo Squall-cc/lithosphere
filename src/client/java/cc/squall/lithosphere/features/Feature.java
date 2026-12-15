@@ -1,6 +1,7 @@
 package cc.squall.lithosphere.features;
 
 import cc.squall.lithosphere.Client;
+import cc.squall.lithosphere.utils.LWJGL.input.Key;
 import lombok.Getter;
 import lombok.Setter;
 import net.minecraft.client.Minecraft;
@@ -11,6 +12,9 @@ public abstract class Feature {
     @Setter
     public boolean enabled;
     @Getter
+    @Setter
+    public Key bind;
+    @Getter
     public String description;
     @Getter
     public String name;
@@ -19,6 +23,12 @@ public abstract class Feature {
     @Getter
     protected final Minecraft mc = Minecraft.getInstance();
 
+    public void setDisabled(boolean s) {
+        enabled = !s;
+    }
+    public boolean getDisabled() {
+        return !enabled;
+    }
     public Feature(String name, String description, Category category) {
         this.name = name;
         this.description = description;
@@ -37,6 +47,7 @@ public abstract class Feature {
     public void onEnable() {}
     public void onDisable() {}
     public void onToggle() {}
+    public void onCreation() {}
     public void toggle() {
         if (enabled) disable();
         else enable();

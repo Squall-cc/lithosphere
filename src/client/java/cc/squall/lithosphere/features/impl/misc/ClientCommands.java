@@ -3,16 +3,15 @@ package cc.squall.lithosphere.features.impl.misc;
 
 import cc.squall.lithosphere.Client;
 import cc.squall.lithosphere.features.Feature;
+import cc.squall.lithosphere.utils.LWJGL.input.Key;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
 import cc.squall.lithosphere.events.EventChatSend;
 import meteordevelopment.orbit.EventHandler;
-//https://github.com/yxzeroo/openastralis/tree/main/src/main/java/astralis/command/impl
-//astralis has it ithink
-// figure out how 2 do custom color for commands
-// no ai
-// have fun david
+
+import java.util.List;
+import java.util.Locale;
 
 public class ClientCommands extends Feature {
     public ClientCommands() {
@@ -39,6 +38,19 @@ public class ClientCommands extends Feature {
                 break;
             case "disable":
                 setState(args, false);
+                break;
+            case "bind":
+                switch(args[1].toLowerCase()) {
+                    case "add":
+                        Client.getInstance().getFeatman().getFeature(args[2].toLowerCase()).setBind(new Key(args[3]));
+                        break;
+                    case "remove":
+                        Client.getInstance().getFeatman().getFeature(args[2].toLowerCase()).setBind(null);
+                        break;
+                    default:
+                        print(".bind add/remove <feature> <key>");
+                        break;
+                }
                 break;
             default:
                 toggle(args[0]);

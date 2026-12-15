@@ -3,6 +3,7 @@
 	"package": "cc.squall.lithosphere.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"KeyboardHandlerMixin",
 		"MinecraftMixin"
 	],
 	"injectors": {
