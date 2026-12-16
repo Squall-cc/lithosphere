@@ -1,44 +1,40 @@
 package cc.squall.lithosphere.features;
 
 import cc.squall.lithosphere.Client;
-import cc.squall.lithosphere.events.EventChatSend;
 import cc.squall.lithosphere.events.EventKeyPress;
 import cc.squall.lithosphere.utils.LWJGL.input.Key;
-import cc.squall.lithosphere.utils.LWJGL.input.KeyUtil;
+import com.mojang.blaze3d.platform.InputConstants;
 import meteordevelopment.orbit.EventHandler;
+import net.minecraft.client.gui.screens.ChatScreen;
 
 public class KeybindManager {
 
-    public KeybindManager() {
-
-    }
-
-    FeatureManager featMan = Client.getInstance().getFeatman();
-
     private boolean created = false;
+
     public void start() {
         try {
-            featMan.createFeatures();
+            Client.getInstance().getFeatman().createFeatures();
             created = true;
-        } catch ( Exception e
-        ){
-            System.out.println("modules were not able to be created:" + " " + e);
+        } catch (Exception e) {
+            Client.log.error("le feature le no creation:", e);
         }
-
+        Client.getInstance().getEventBus().subscribe(this);
     }
 
     @EventHandler
     public void onKeyPress(EventKeyPress event) {
-        Key key = event.getKey();
-        if (key != null && created) {
-            for (Feature feature : featMan.getFeaturesMap().getValues()) {
-                if (key == feature.getBind()) {
-                    feature.setDisabled(feature.enabled);
-                }
-            }
+        if (!created || event.getAction() != InputConstants.PRESS || Client.mc.gui.screen() instanceof ChatScreen || event.getKey() == null) {
+            return;
         }
 
-        event.cancel();
+        boolean handled = false;
+        for (Feature feature : Client.getInstance().getFeatman().getFeaturesMap().getValues()) {
+            Key bind = feature.getBind();
+            if (bind != null && bind.getKeycode() == event.getKey().getKeycode()) {
+                feature.toggle();
+                handled = true;
+            }
+        }
+        if (handled) event.cancel();
     }
-
 }

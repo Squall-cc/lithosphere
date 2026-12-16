@@ -18,29 +18,29 @@ public class FeatureManager {
     private final BiMap<String, Feature> featuresMap = new BiMap<>();
 
     public void enable(String featureName) {
-        Feature current = getFeature(featureName);
+        Feature current = getFeature(featureName.toLowerCase());
         current.enable();
     }
     public void disable(String featureName) {
-        Feature current = getFeature(featureName);
+        Feature current = getFeature(featureName.toLowerCase());
         current.disable();
     }
 
     public boolean isEnabled(String featureName) {
-        return getFeature(featureName).isEnabled();
+        return getFeature(featureName.toLowerCase()).isEnabled();
     }
     public boolean isDisabled(String featureName) {
-        return getFeature(featureName).isDisabled();
+        return getFeature(featureName.toLowerCase()).isDisabled();
     }
 
     public List<Feature> getFeatures() {
         return new ArrayList<>(featuresMap.getValues());
     }
     public Feature getFeature(String featureName) {
-        return featuresMap.get(featureName);
+        return featuresMap.get(featureName.toLowerCase());
     }
     public void create(Feature feature) {
-        getFeaturesMap().put(feature.name, feature);
+        getFeaturesMap().put(feature.name.toLowerCase(), feature);
         feature.onCreation();
     }
     public void createFeatures() {

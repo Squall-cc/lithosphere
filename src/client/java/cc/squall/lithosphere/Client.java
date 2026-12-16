@@ -3,6 +3,7 @@ package cc.squall.lithosphere;
 import cc.squall.lithosphere.features.Feature;
 import cc.squall.lithosphere.features.FeatureManager;
 import cc.squall.lithosphere.features.KeybindManager;
+import cc.squall.lithosphere.utils.LWJGL.input.Key;
 import cc.squall.lithosphere.utils.render.draggable.DraggableManager;
 import lombok.Getter;
 import lombok.Setter;
@@ -78,6 +79,7 @@ public class Client implements ClientModInitializer {
                 if (m.isEnabled()) m.onUpdate();
             }
         });
+        featman.getFeature("ClickGUI").setBind(new Key(229)); // right shift
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "features"), (graphics, deltaTracker) -> {
             for (Feature m : featman.getFeatures()) {
                 if (m.isEnabled()) m.onRender2d(graphics, deltaTracker.getRealtimeDeltaTicks());

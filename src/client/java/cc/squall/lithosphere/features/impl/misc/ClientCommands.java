@@ -40,17 +40,7 @@ public class ClientCommands extends Feature {
                 setState(args, false);
                 break;
             case "bind":
-                switch(args[1].toLowerCase()) {
-                    case "add":
-                        Client.getInstance().getFeatman().getFeature(args[2].toLowerCase()).setBind(new Key(args[3]));
-                        break;
-                    case "remove":
-                        Client.getInstance().getFeatman().getFeature(args[2].toLowerCase()).setBind(null);
-                        break;
-                    default:
-                        print(".bind add/remove <feature> <key>");
-                        break;
-                }
+                bind(args);
                 break;
             default:
                 toggle(args[0]);
@@ -64,6 +54,39 @@ public class ClientCommands extends Feature {
             names.append(m.getName()).append(m.isEnabled() ? " [on]" : "");
         }
         print(names.toString());
+    }
+
+
+    private void bind(String[] args) {
+        String usage = ".bind add <feature> <key> / .bind remove <feature>";
+        if (args.length < 3) {
+            print("usage: " + usage);
+            return;
+        }
+
+        Feature m = find(args[2]);
+        if (m == null) {
+            print("feature not found: " + args[2]);
+            return;
+        }
+
+        switch (args[1].toLowerCase()) {
+            case "add":
+                if (args.length < 4) {
+                    print("usage: .bind add <feature> <key>");
+                    return;
+                }
+                m.setBind(new Key(args[3]));
+                print(m.getName() + " bound to " + args[3]);
+                break;
+            case "remove":
+                m.setBind(null);
+                print(m.getName() + " unbound");
+                break;
+            default:
+                print("usage: " + usage);
+                break;
+        }
     }
 
     private void setState(String[] args, boolean enabled) {
