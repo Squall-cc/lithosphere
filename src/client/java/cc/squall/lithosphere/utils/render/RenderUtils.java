@@ -1,7 +1,12 @@
 package cc.squall.lithosphere.utils.render;
 
-import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
+import net.minecraft.client.gui.render.TextureSetup;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.util.Mth;
+import org.joml.Matrix3x2f;
 
 import java.awt.*;
 public class RenderUtils {
@@ -96,6 +101,33 @@ public class RenderUtils {
             return value;
         }
         return Math.round(value / increment) * increment;
+    }
+
+    public static void drawGradientRect(GuiGraphicsExtractor g, float x, float y, float w, float h, boolean sideways, int start, int end) {
+        int x0 = (int) x, y0 = (int) y, x1 = (int) (x + w), y1 = (int) (y + h);
+        if (!sideways) { g.fillGradient(x0, y0, x1, y1, start, end); return; }
+        Matrix3x2f pose = new Matrix3x2f(g.pose());
+        ScreenRectangle scissor = g.scissorStack.peek();
+        ScreenRectangle raw = new ScreenRectangle(x0, y0, x1 - x0, y1 - y0).transformMaxBounds(pose);
+        ScreenRectangle bounds = scissor != null ? scissor.intersection(raw) : raw;
+        g.guiRenderState.addGuiElement(new GuiElementRenderState() {
+            @Override public void buildVertices(com.mojang.blaze3d.vertex.VertexConsumer vc) {
+                vc.addVertexWith2DPose(pose, x0, y0).setColor(start);
+                vc.addVertexWith2DPose(pose, x0, y1).setColor(start);
+                vc.addVertexWith2DPose(pose, x1, y1).setColor(end);
+                vc.addVertexWith2DPose(pose, x1, y0).setColor(end);
+            }
+            @Override public com.mojang.renderpearl.api.pipeline.RenderPipeline pipeline() { return RenderPipelines.GUI; }
+            @Override public TextureSetup textureSetup() { return TextureSetup.noTexture(); }
+            @Override public ScreenRectangle scissorArea() { return scissor; }
+            @Override public ScreenRectangle bounds() { return bounds; }
+        });
+    }
+
+    public static void drawCenteredGradientRect(GuiGraphicsExtractor g, float x, float y, float w, float h, int edgeColor, int centerColor) {
+        float half = w / 2f;
+        drawGradientRect(g, x, y, half, h, true, edgeColor, centerColor);
+        drawGradientRect(g, x + half, y, half, h, true, centerColor, edgeColor);
     }
 
     public static float clamp(float value, float min, float max) {
